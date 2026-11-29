@@ -7,6 +7,14 @@
 [ext_resource type="PackedScene" uid="uid://c0xwhx82t4fjk" path="res://root/deck_home/card_popup/card_popup.tscn" id="6_acb0u"]
 [ext_resource type="Script" uid="uid://d163tgwkshqcy" path="res://root/deck_home/deck_home_model.gd" id="6_pnu37"]
 
+[sub_resource type="InputEventKey" id="InputEventKey_2rk0c"]
+device = -1
+keycode = 80
+unicode = 112
+
+[sub_resource type="Shortcut" id="Shortcut_h4vgl"]
+events = [SubResource("InputEventKey_2rk0c")]
+
 [sub_resource type="InputEventKey" id="InputEventKey_sv4gc"]
 device = -1
 keycode = 65
@@ -82,7 +90,8 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/margin_bottom = 22
-text = "Start a Practice Session"
+text = "Start a [u]P[/u]ractice Session"
+shortcut = SubResource("Shortcut_h4vgl")
 shortcut_in_tooltip = false
 bottom_margin = 22
 top_padding = 8
@@ -90,6 +99,7 @@ right_padding = 150
 bottom_padding = 8
 left_padding = 150
 all_padding = 8
+theme_variation = &""
 
 [node name="Control" type="ScrollContainer" parent="PanelContainer/ContentVBox" unique_id=648168032]
 layout_mode = 2
@@ -124,6 +134,7 @@ right_padding = 16
 bottom_padding = 5
 left_padding = 16
 all_padding = 5
+theme_variation = &""
 
 [node name="BackDeckSelect" parent="PanelContainer/ContentVBox/DeckBottom" unique_id=333922747 instance=ExtResource("3_mtka4")]
 layout_mode = 2
@@ -142,6 +153,7 @@ right_padding = 16
 bottom_padding = 5
 left_padding = 16
 all_padding = 5
+theme_variation = &""
 
 [node name="CardPopup" parent="." unique_id=1302212048 instance=ExtResource("6_acb0u")]
 visible = false
