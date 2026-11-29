@@ -1,5 +1,8 @@
 class_name Score extends Resource
 
+enum Rating { A, B, C, D, F, UNRATED }
+enum Confidence { CONFIDENT, MODERATE, NOT_CONFIDENT, NEEDS_WORK }
+
 const SubmissionType = Card.SubmissionType
 
 @export var easy_count: int = 0
@@ -29,6 +32,30 @@ func add_submission(type: SubmissionType) -> void:
 	# match statement may possibly fail
 	# so update total count afterwards
 	practice_count += 1
+
+
+func get_rating() -> Rating:
+	if practice_count == 0: return Rating.UNRATED
+	
+	var percent_incorrect: float = float(dont_know_count) / float(practice_count)
+	var rating_percentage: float = 1 - percent_incorrect
+	
+	match rating_percentage:
+		var percentage when percentage >= 90: return Rating.A
+		var percentage when percentage >= 80: return Rating.B
+		var percentage when percentage >= 70: return Rating.C
+		var percentage when percentage >= 65: return Rating.D
+		_: return Rating.F
+
+
+func get_rating_string() -> String:
+	match get_rating():
+		Rating.A: return "A"
+		Rating.B: return "B"
+		Rating.C: return "C"
+		Rating.D: return "D"
+		Rating.F: return "F"
+		_: return "unrated"
 
 
 func _to_string() -> String:
