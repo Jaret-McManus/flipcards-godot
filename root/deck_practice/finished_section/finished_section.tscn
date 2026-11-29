@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://cg2vfc5tkxhkm"]
+
+[ext_resource type="Theme" uid="uid://cl8sir47ox5uc" path="res://root/deck_practice/finished_section/finished_section.tres" id="1_wt5mu"]
+[ext_resource type="Script" uid="uid://tg8d6kqj7dui" path="res://root/deck_practice/finished_section/finished_section.gd" id="2_o7saj"]
+
+[node name="FinishedSection" type="VBoxContainer" unique_id=1920227257 node_paths=PackedStringArray("rating_label", "chart_container", "dont_know_bar", "hard_bar", "medium_bar", "easy_bar", "graph_label")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_wt5mu")
+alignment = 1
+script = ExtResource("2_o7saj")
+chart_height = 300
+rating_label = NodePath("RatingLabel")
+chart_container = NodePath("HBoxContainer/ChartContainer")
+dont_know_bar = NodePath("HBoxContainer/ChartContainer/DontKnowContainer/DontKnowBar")
+hard_bar = NodePath("HBoxContainer/ChartContainer/HardContainer/HardBar")
+medium_bar = NodePath("HBoxContainer/ChartContainer/MediumContainer/MediumBar")
+easy_bar = NodePath("HBoxContainer/ChartContainer/EasyContainer/EasyBar")
+graph_label = NodePath("HBoxContainer/ChartContainer/DontKnowContainer/DontKnowLabel")
+
+[node name="RatingLabel" type="Label" parent="." unique_id=1051691430]
+layout_mode = 2
+text = "Rating: 94.35%"
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="." unique_id=427279869]
+custom_minimum_size = Vector2(550, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 5)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1146972807]
+layout_mode = 2
+alignment = 2
+
+[node name="ChartContainer" type="HBoxContainer" parent="HBoxContainer" unique_id=586843565]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_horizontal = 6
+alignment = 1
+
+[node name="DontKnowContainer" type="VBoxContainer" parent="HBoxContainer/ChartContainer" unique_id=721224735]
+layout_mode = 2
+theme_type_variation = &"BarContainer"
+alignment = 2
+
+[node name="DontKnowBar" type="Panel" parent="HBoxContainer/ChartContainer/DontKnowContainer" unique_id=1854586482]
+custom_minimum_size = Vector2(125, 0)
+custom_maximum_size = Vector2(-1, 30)
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"DontKnowPanel"
+
+[node name="DontKnowLabel" type="Label" parent="HBoxContainer/ChartContainer/DontKnowContainer" unique_id=504059700]
+layout_mode = 2
+theme_type_variation = &"RatingGraphLabel"
+text = "Don't Know"
+horizontal_alignment = 1
+
+[node name="HardContainer" type="VBoxContainer" parent="HBoxContainer/ChartContainer" unique_id=1047669962]
+layout_mode = 2
+theme_type_variation = &"BarContainer"
+alignment = 2
+
+[node name="HardBar" type="Panel" parent="HBoxContainer/ChartContainer/HardContainer" unique_id=568877352]
+custom_minimum_size = Vector2(125, 0)
+custom_maximum_size = Vector2(-1, 90)
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"HardPanel"
+
+[node name="HardLabel" type="Label" parent="HBoxContainer/ChartContainer/HardContainer" unique_id=1214989408]
+layout_mode = 2
+theme_type_variation = &"RatingGraphLabel"
+text = "Hard"
+horizontal_alignment = 1
+
+[node name="MediumContainer" type="VBoxContainer" parent="HBoxContainer/ChartContainer" unique_id=1914079176]
+layout_mode = 2
+theme_type_variation = &"BarContainer"
+alignment = 2
+
+[node name="MediumBar" type="Panel" parent="HBoxContainer/ChartContainer/MediumContainer" unique_id=626715739]
+custom_minimum_size = Vector2(125, 0)
+custom_maximum_size = Vector2(-1, 195)
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"MediumPanel"
+
+[node name="MediumLabel" type="Label" parent="HBoxContainer/ChartContainer/MediumContainer" unique_id=1949838045]
+layout_mode = 2
+theme_type_variation = &"RatingGraphLabel"
+text = "Medium"
+horizontal_alignment = 1
+
+[node name="EasyContainer" type="VBoxContainer" parent="HBoxContainer/ChartContainer" unique_id=1923365545]
+layout_mode = 2
+theme_type_variation = &"BarContainer"
+alignment = 2
+
+[node name="EasyBar" type="Panel" parent="HBoxContainer/ChartContainer/EasyContainer" unique_id=1718579666]
+custom_minimum_size = Vector2(125, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"EasyPanel"
+
+[node name="EasyLabel" type="Label" parent="HBoxContainer/ChartContainer/EasyContainer" unique_id=1092684113]
+layout_mode = 2
+theme_type_variation = &"RatingGraphLabel"
+text = "Easy"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="." unique_id=1134528227]
+custom_minimum_size = Vector2(550, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -28)

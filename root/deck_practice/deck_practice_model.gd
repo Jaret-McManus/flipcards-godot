@@ -3,12 +3,14 @@ class_name DeckPracticeModel extends Node
 signal time_updated(time_string: String)
 signal card_updated(card: Card, index: int, total_cards: int)
 signal practice_finished(time_elapsed: String, cards_practiced: int, score: Score)
+@warning_ignore(&"unused_signal") # emitted in Controller
+signal finished_section_proceed()
 
 const SubmissionType = Card.SubmissionType
 
 var deck: Deck
 
-var _is_practicing: bool = true
+var is_practicing: bool = true
 var _elapsed_time: float = 0.0
 
 var _num_cards_to_practice: int = 10
@@ -22,7 +24,7 @@ var _time_string: String:
 
 
 func _process(delta: float) -> void: 
-	if not _is_practicing: process_mode = Node.PROCESS_MODE_DISABLED
+	if not is_practicing: process_mode = Node.PROCESS_MODE_DISABLED
 	
 	_elapsed_time += delta
 	var formatted_time: String = _format_time(_elapsed_time)
@@ -46,7 +48,7 @@ func next_card(type: SubmissionType) -> void:
 	_score.add_submission(type)
 	
 	if _index + 1 >= _num_cards_to_practice:
-		_is_practicing = false
+		is_practicing = false
 		practice_finished.emit(
 			_time_string, _num_cards_to_practice, _score
 		)
@@ -55,7 +57,6 @@ func next_card(type: SubmissionType) -> void:
 	
 	_index += 1
 	card_updated.emit(_cards[_index], _index, _num_cards_to_practice)
-
 
 
 func _collect_cards(all_cards: Array[Card], number_cards: int) -> Array[Card]:

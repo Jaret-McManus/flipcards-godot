@@ -1,0 +1,32 @@
+[gd_resource type="Theme" format=3 uid="uid://cl8sir47ox5uc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u0ya7"]
+bg_color = Color(0.41568628, 0.41568628, 0.41568628, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kccll"]
+bg_color = Color(0.39215687, 0.57254905, 0.25882354, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dtglo"]
+bg_color = Color(0.81960785, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_by06p"]
+bg_color = Color(0.7411765, 0.6509804, 0.18039216, 1)
+
+[resource]
+BarContainer/base_type = &"VBoxContainer"
+BarContainer/constants/separation = 0
+DontKnowPanel/base_type = &"Panel"
+DontKnowPanel/styles/panel = SubResource("StyleBoxFlat_u0ya7")
+EasyPanel/base_type = &"Panel"
+EasyPanel/styles/panel = SubResource("StyleBoxFlat_kccll")
+HardPanel/base_type = &"Panel"
+HardPanel/styles/panel = SubResource("StyleBoxFlat_dtglo")
+Label/font_sizes/font_size = 25
+MediumPanel/base_type = &"Panel"
+MediumPanel/styles/panel = SubResource("StyleBoxFlat_by06p")
+RatingGraphLabel/base_type = &"Label"
+RatingGraphLabel/colors/font_color = Color(0.8646751, 0.86467516, 0.8646751, 1)
+RatingGraphLabel/font_sizes/font_size = 16
+RatingPercentage/base_type = &"Label"
+RatingPercentage/colors/font_color = Color(1, 1, 1, 1)
+RatingPercentage/font_sizes/font_size = 16

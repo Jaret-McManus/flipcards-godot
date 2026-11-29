@@ -5,6 +5,12 @@ const SubmissionType = Card.SubmissionType
 var _model: DeckPracticeModel
 
 
+func _input(event: InputEvent) -> void:
+	
+	if event.is_action(&"ui_accept") and not _model.is_practicing:
+		_model.finished_section_proceed.emit()
+
+
 func on_practice_submission(type: SubmissionType) -> void:
 	_model.next_card(type)
 

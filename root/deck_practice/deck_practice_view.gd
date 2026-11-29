@@ -21,7 +21,7 @@ const DECK_PRACTICE_SCENE = preload("uid://rx0823junyny")
 @export var dont_know_button: PaddedButton
 
 @export_subgroup("Finished Section")
-@export var finished_section: VBoxContainer
+@export var finished_section: PracticeFinishedSection
 
 @export_subgroup("Footer")
 @export var back_to_deck_home: PaddedButton
@@ -50,7 +50,7 @@ func _populate_finished_section(
 ) -> void:
 	timer_label.text = "Finished in %s" % time_elapsed
 	progress_label.text = "Studied %s cards" % cards_practiced
-	print(score)
+	finished_section.set_score(score)
 
 
 #region Signal Handlers
@@ -72,6 +72,10 @@ func _on_practice_finished(
 	
 	_populate_finished_section(time_elapsed, cards_practiced, score)
 	finished_section.visible = true
+
+
+func _on_finished_proceed() -> void:
+	back_to_deck_home.pressed.emit()
 #endregion
 
 

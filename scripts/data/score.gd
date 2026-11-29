@@ -34,17 +34,22 @@ func add_submission(type: SubmissionType) -> void:
 	practice_count += 1
 
 
+func get_grade() -> float:
+	assert(practice_count != 0, "Cannot get grade without submissions!")
+	var percent_incorrect: float = float(dont_know_count) / float(practice_count)
+	return (1 - percent_incorrect) * 100
+
+
 func get_rating() -> Rating:
 	if practice_count == 0: return Rating.UNRATED
 	
-	var percent_incorrect: float = float(dont_know_count) / float(practice_count)
-	var rating_percentage: float = 1 - percent_incorrect
+	var rating_percentage: float = get_grade()
 	
 	match rating_percentage:
-		var percentage when percentage >= 90: return Rating.A
-		var percentage when percentage >= 80: return Rating.B
-		var percentage when percentage >= 70: return Rating.C
-		var percentage when percentage >= 65: return Rating.D
+		var percentage when percentage >= 90.0: return Rating.A
+		var percentage when percentage >= 80.0: return Rating.B
+		var percentage when percentage >= 70.0: return Rating.C
+		var percentage when percentage >= 65.0: return Rating.D
 		_: return Rating.F
 
 

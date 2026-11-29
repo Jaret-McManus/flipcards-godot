@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cm1i3cl5ydhe8" path="res://resources/scenes/padded_button/padded_button.tscn" id="2_jqk35"]
 [ext_resource type="Script" uid="uid://d0f31teguvu6q" path="res://root/deck_practice/deck_practice_controller.gd" id="2_ypxxv"]
 [ext_resource type="Script" uid="uid://cldfwvqh3hife" path="res://root/deck_practice/deck_practice_model.gd" id="3_amxph"]
+[ext_resource type="PackedScene" uid="uid://cg2vfc5tkxhkm" path="res://root/deck_practice/finished_section/finished_section.tscn" id="5_khvyy"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_khvyy"]
 device = -1
@@ -59,13 +60,13 @@ model = NodePath("DeckPracticeModel")
 controller = NodePath("DeckPracticeController")
 timer_label = NodePath("ContentVBox/DeckTop/VBoxContainer/TimerLabel")
 progress_label = NodePath("ContentVBox/DeckTop/VBoxContainer/ProgressLabel")
-in_progress_section = NodePath("ContentVBox/InProgressContent")
-card_view = NodePath("ContentVBox/InProgressContent/CardView")
-easy_button = NodePath("ContentVBox/InProgressContent/ButtonRow/EasyButton")
-medium_button = NodePath("ContentVBox/InProgressContent/ButtonRow/MediumButton")
-hard_button = NodePath("ContentVBox/InProgressContent/ButtonRow/HardButton")
-dont_know_button = NodePath("ContentVBox/InProgressContent/ButtonRow/DontKnowButton")
-finished_section = NodePath("ContentVBox/FinishedContent")
+in_progress_section = NodePath("ContentVBox/InProgressSection")
+card_view = NodePath("ContentVBox/InProgressSection/CardView")
+easy_button = NodePath("ContentVBox/InProgressSection/ButtonRow/EasyButton")
+medium_button = NodePath("ContentVBox/InProgressSection/ButtonRow/MediumButton")
+hard_button = NodePath("ContentVBox/InProgressSection/ButtonRow/HardButton")
+dont_know_button = NodePath("ContentVBox/InProgressSection/ButtonRow/DontKnowButton")
+finished_section = NodePath("ContentVBox/FinishedSection")
 back_to_deck_home = NodePath("ContentVBox/DeckBottom/BackDeckHome")
 
 [node name="ContentVBox" type="VBoxContainer" parent="." unique_id=1784139517]
@@ -98,24 +99,24 @@ layout_mode = 2
 text = " 0 / 20"
 horizontal_alignment = 1
 
-[node name="InProgressContent" type="VBoxContainer" parent="ContentVBox" unique_id=1371216248]
+[node name="InProgressSection" type="VBoxContainer" parent="ContentVBox" unique_id=1371216248]
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"MainContentVBox"
 alignment = 1
 
-[node name="CardView" parent="ContentVBox/InProgressContent" unique_id=672696610 instance=ExtResource("2_ghxlw")]
+[node name="CardView" parent="ContentVBox/InProgressSection" unique_id=672696610 instance=ExtResource("2_ghxlw")]
 custom_minimum_size = Vector2(500, 300)
 custom_maximum_size = Vector2(700, 400)
 layout_mode = 2
 display_only = true
 
-[node name="ButtonRow" type="HBoxContainer" parent="ContentVBox/InProgressContent" unique_id=349999730]
+[node name="ButtonRow" type="HBoxContainer" parent="ContentVBox/InProgressSection" unique_id=349999730]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"ButtonRow"
 
-[node name="EasyButton" parent="ContentVBox/InProgressContent/ButtonRow" unique_id=2080679656 instance=ExtResource("2_jqk35")]
+[node name="EasyButton" parent="ContentVBox/InProgressSection/ButtonRow" unique_id=2080679656 instance=ExtResource("2_jqk35")]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 text = "Easy"
@@ -129,7 +130,7 @@ left_padding = 5
 all_padding = 5
 theme_variation = &""
 
-[node name="MediumButton" parent="ContentVBox/InProgressContent/ButtonRow" unique_id=1589917007 instance=ExtResource("2_jqk35")]
+[node name="MediumButton" parent="ContentVBox/InProgressSection/ButtonRow" unique_id=1589917007 instance=ExtResource("2_jqk35")]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 text = "Medium"
@@ -143,7 +144,7 @@ left_padding = 5
 all_padding = 5
 theme_variation = &"MediumButton"
 
-[node name="HardButton" parent="ContentVBox/InProgressContent/ButtonRow" unique_id=179436815 instance=ExtResource("2_jqk35")]
+[node name="HardButton" parent="ContentVBox/InProgressSection/ButtonRow" unique_id=179436815 instance=ExtResource("2_jqk35")]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 text = "Hard"
@@ -157,7 +158,7 @@ left_padding = 5
 all_padding = 5
 theme_variation = &"NegativeButton"
 
-[node name="DontKnowButton" parent="ContentVBox/InProgressContent/ButtonRow" unique_id=1816726834 instance=ExtResource("2_jqk35")]
+[node name="DontKnowButton" parent="ContentVBox/InProgressSection/ButtonRow" unique_id=1816726834 instance=ExtResource("2_jqk35")]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 text = "Don't Know"
@@ -171,10 +172,9 @@ left_padding = 5
 all_padding = 5
 theme_variation = &"GrayButton"
 
-[node name="FinishedContent" type="VBoxContainer" parent="ContentVBox" unique_id=1195708209]
+[node name="FinishedSection" parent="ContentVBox" unique_id=1920227257 instance=ExtResource("5_khvyy")]
 visible = false
 layout_mode = 2
-size_flags_vertical = 3
 
 [node name="DeckBottom" type="PanelContainer" parent="ContentVBox" unique_id=1199795944]
 layout_mode = 2
@@ -206,5 +206,6 @@ script = ExtResource("2_ypxxv")
 script = ExtResource("3_amxph")
 
 [connection signal="card_updated" from="DeckPracticeModel" to="." method="_on_card_updated"]
+[connection signal="finished_section_proceed" from="DeckPracticeModel" to="." method="_on_finished_proceed"]
 [connection signal="practice_finished" from="DeckPracticeModel" to="." method="_on_practice_finished"]
 [connection signal="time_updated" from="DeckPracticeModel" to="." method="_on_time_updated"]
