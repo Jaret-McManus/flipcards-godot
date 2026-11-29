@@ -3,8 +3,7 @@
 ## Todo:
 
 ### Project
-- Make cross node signal handles public convention with no underscore
-- Make exports and member vars private convnetion unless used externally
+- Style check for scripts
 - Theme update
 
 ### DeckSelect
@@ -13,23 +12,31 @@
 
 ### DeckHome
 - Sort cards by date created
-- Default No cards added yet panel
+- Practice Settings:
+	- Set current running programs practice settings
+	- Set settings as default and save for next startup
+	- Reset settings to default
 - Show some deck stats
 
 ### DeckPractice
 - fix: No cards = infinite recursion collecting nothing
-- Implement shortcuts for submission buttons
 - Implement End Practice
-	- Show Practice stats
+	- Show More Practice stats
 	- Change footer to have "Proceed to Home" button
 
 ## Deck/Card
 - Add created date
 - Add a form of moving average, possibly only remembering past n submissions
+- Added tags to card (Verb/Noun/.../Custom)
 
 ### Other
 - some sort of app section for making connections such as:
 	- plural/singular
 	- verb conjugations
 	- components of a compound word
-	 
+
+- Article parser: grab each word in an article and check if it can be added to deck
+	- Discard word: in case not applicable or too niche (like a company name)
+	- Edit word: in case of formatting issues or attached punctuation
+	- Add word: input side b and add to deck
+	- Connect word: for related words like conjugations or plurals
