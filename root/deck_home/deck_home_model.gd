@@ -57,8 +57,7 @@ func add_card(card: Card) -> void:
 
 
 func update_card(card: Card, side_a: String, side_b: String) -> void:
-	card.side_a_text = side_a
-	card.side_b_text = side_b
+	card.update(side_a, side_b)
 	DeckSaveLoad.save_deck(deck)
 
 

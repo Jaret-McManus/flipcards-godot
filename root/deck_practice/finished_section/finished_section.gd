@@ -28,12 +28,6 @@ func set_score(score: Score) -> void:
 	var easy_percentage: float = float(score.easy_count) / practice_count
 	
 	var max_bar_height: float = chart_height - graph_label.size.y
-	print("max bar height: %s" % max_bar_height)
-	print("Dont know percentage: %s" % dont_know_percentage)
-	print("Hard percentage: %s" % hard_percentage)
-	print("Medium percentage: %s" % medium_percentage)
-	print("Easy percentage: %s" % easy_percentage)
-	
 	dont_know_bar.custom_maximum_size.y = max_bar_height * dont_know_percentage
 	hard_bar.custom_maximum_size.y = max_bar_height * hard_percentage
 	medium_bar.custom_maximum_size.y = max_bar_height * medium_percentage

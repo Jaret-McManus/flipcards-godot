@@ -14,9 +14,7 @@ func setup_open() -> void:
 	name_input.grab_focus()
 
 
-func _on_cancel() -> void: 
-	print("on_cancel")
-	close_popup.emit()
+func _on_cancel() -> void: close_popup.emit()
 
 
 func _on_submit() -> void: add_deck_submitted.emit(name_input.text)
