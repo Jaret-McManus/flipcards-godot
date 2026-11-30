@@ -5,6 +5,7 @@
 ### Project
 - Style check for scripts
 - Theme update
+- Switch to more perfomant storage + retrieval (sql database likely)
 
 ### DeckSelect
 - Sort decks by date created
@@ -19,7 +20,6 @@
 - Show some deck stats
 
 ### DeckPractice
-- fix: No cards = infinite recursion collecting nothing
 - Implement End Practice
 	- Show More Practice stats
 	- Change footer to have "Proceed to Home" button

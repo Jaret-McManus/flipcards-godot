@@ -8,6 +8,9 @@ signal close_popup()
 signal card_added(card: Card)
 signal card_deleted()
 
+signal practice_error_updated(new_text: String)
+signal transition_to_practice()
+
 const CARD_SCENE := preload("uid://dg7cio7p6lin5")
 const ObjectOption = Option.ObjectOption
 
@@ -16,7 +19,7 @@ enum PopupMode { CLOSED, ADD_CARD, EDIT_CARD, DELETE_CARD }
 var deck: Deck
 var current_card_view: CardView
 var popup_mode: PopupMode
-
+var _practice_error: String
 
 func setup(p_deck: Deck) -> void: deck = p_deck
 
@@ -63,3 +66,10 @@ func delete_card(card: Card) -> void:
 	deck.cards.erase(card)
 	DeckSaveLoad.save_deck(deck)
 	card_deleted.emit()
+
+
+func set_practice_error(text: String) -> void:
+	_practice_error = text
+	practice_error_updated.emit(_practice_error)
+	
+	if not _practice_error: transition_to_practice.emit()

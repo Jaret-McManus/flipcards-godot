@@ -39,7 +39,7 @@ keycode = 4194319
 [sub_resource type="Shortcut" id="Shortcut_pnu37"]
 events = [SubResource("InputEventKey_pnu37"), SubResource("InputEventKey_h4vgl"), SubResource("InputEventKey_mtka4")]
 
-[node name="DeckHomeView" type="Control" unique_id=900742187 node_paths=PackedStringArray("_controller", "_model", "_deck_label", "_start_practice_btn", "_main_section", "_centered_grid", "_card_popup", "_add_card_btn", "_back_deck_btn")]
+[node name="DeckHomeView" type="Control" unique_id=900742187 node_paths=PackedStringArray("_controller", "_model", "_deck_label", "_start_practice_btn", "_practice_error_label", "_main_section", "_centered_grid", "_card_popup", "_add_card_btn", "_back_deck_btn")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -53,6 +53,7 @@ _controller = NodePath("DeckHomeController")
 _model = NodePath("DeckHomeModel")
 _deck_label = NodePath("PanelContainer/ContentVBox/DeckTop/VBoxContainer/DeckLabel")
 _start_practice_btn = NodePath("PanelContainer/ContentVBox/DeckTop/VBoxContainer/StartPracticeButton")
+_practice_error_label = NodePath("PanelContainer/ContentVBox/DeckTop/VBoxContainer/PracticeErrorLabel")
 _main_section = NodePath("PanelContainer/ContentVBox/Control")
 _centered_grid = NodePath("PanelContainer/ContentVBox/Control/GridMargin/CenteredGrid")
 _card_popup = NodePath("CardPopup")
@@ -89,17 +90,21 @@ vertical_alignment = 1
 [node name="StartPracticeButton" parent="PanelContainer/ContentVBox/DeckTop/VBoxContainer" unique_id=1816726834 instance=ExtResource("3_mtka4")]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/margin_bottom = 22
 text = "Start a [u]P[/u]ractice Session"
 shortcut = SubResource("Shortcut_h4vgl")
 shortcut_in_tooltip = false
-bottom_margin = 22
 top_padding = 8
 right_padding = 150
 bottom_padding = 8
 left_padding = 150
 all_padding = 8
 theme_variation = &""
+
+[node name="PracticeErrorLabel" type="Label" parent="PanelContainer/ContentVBox/DeckTop/VBoxContainer" unique_id=207993809]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+theme_type_variation = &"ErrorLabel"
+horizontal_alignment = 1
 
 [node name="Control" type="ScrollContainer" parent="PanelContainer/ContentVBox" unique_id=648168032]
 layout_mode = 2
@@ -166,6 +171,7 @@ metadata/_custom_type_script = "uid://dxiupaebv6xj"
 [node name="DeckHomeModel" type="Node" parent="." unique_id=1337953758]
 script = ExtResource("6_pnu37")
 
+[connection signal="pressed" from="PanelContainer/ContentVBox/DeckTop/VBoxContainer/StartPracticeButton" to="DeckHomeController" method="on_start_practice_button_pressed"]
 [connection signal="pressed" from="PanelContainer/ContentVBox/DeckBottom/AddCard" to="DeckHomeController" method="on_add_card_pressed"]
 [connection signal="close_popup" from="CardPopup" to="DeckHomeController" method="_on_cancel_pressed"]
 [connection signal="submitted_add_card" from="CardPopup" to="DeckHomeController" method="on_add_card_submit"]
@@ -177,3 +183,5 @@ script = ExtResource("6_pnu37")
 [connection signal="open_add_card_popup" from="DeckHomeModel" to="." method="on_open_add_card_popup"]
 [connection signal="open_delete_card_popup" from="DeckHomeModel" to="." method="on_open_delete_card_popup"]
 [connection signal="open_edit_card_popup" from="DeckHomeModel" to="." method="on_open_edit_card_popup"]
+[connection signal="practice_error_updated" from="DeckHomeModel" to="." method="on_change_practice_error"]
+[connection signal="transition_to_practice" from="DeckHomeModel" to="." method="transition_to_practice_deck"]

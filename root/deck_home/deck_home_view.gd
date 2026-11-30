@@ -3,6 +3,7 @@ class_name DeckHomeView extends SubcontentView
 const DECK_HOME_SCENE = preload("uid://c82giurngorkg")
 
 var _empty_section: EmptySection
+var _root_model: RootModel
 
 @export_group("Internal Nodes")
 @export_subgroup("MVC")
@@ -12,6 +13,7 @@ var _empty_section: EmptySection
 @export_subgroup("Header")
 @export var _deck_label: Label
 @export var _start_practice_btn: PaddedButton
+@export var _practice_error_label: Label
 
 @export_subgroup("Middle Section")
 @export var _main_section: ScrollContainer
@@ -41,11 +43,9 @@ static func create(deck: Deck) -> DeckHomeView:
 
 
 func bind_signals_to_root(root_model: RootModel) -> void:
+	_root_model = root_model
 	_back_deck_btn.pressed.connect(
-		_transition_to_deck_select.bind(root_model)
-	)
-	_start_practice_btn.pressed.connect(
-		_transition_to_practice_deck.bind(root_model)
+		_transition_to_deck_select
 	)
 
 
@@ -80,6 +80,15 @@ func on_close_popup() -> void:
 
 func on_card_deleted() -> void:
 	_fetch_cards(_model, _centered_grid)
+
+
+func on_change_practice_error(msg: String) -> void:
+	_practice_error_label.text = msg
+
+
+func transition_to_practice_deck() -> void:
+	var deck_practice_view: DeckPractiveView = DeckPractiveView.create(_model.deck)
+	_root_model.set_subview(deck_practice_view)
 #endregion
 
 
@@ -111,11 +120,6 @@ func _toggle_nonpopup_buttons(is_on: bool) -> void:
 	ControlUtils.set_button_disabled(_back_deck_btn, not is_on)
 
 
-func _transition_to_deck_select(root_model: RootModel) -> void:
+func _transition_to_deck_select() -> void:
 	var deck_select_view: DeckSelectView = DeckSelectView.create()
-	root_model.set_subview(deck_select_view)
-
-
-func _transition_to_practice_deck(root_model: RootModel) -> void:
-	var deck_practice_view: DeckPractiveView = DeckPractiveView.create(_model.deck)
-	root_model.set_subview(deck_practice_view)
+	_root_model.set_subview(deck_select_view)

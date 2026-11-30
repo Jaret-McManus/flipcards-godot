@@ -45,3 +45,10 @@ func on_edit_card_submit(card_view: CardView, side_a: String, side_b: String) ->
 func on_delete_card_submit(card_view: CardView) -> void:
 	model.set_popup_mode(PopupMode.CLOSED)
 	model.delete_card(card_view.card)
+
+
+func on_start_practice_button_pressed() -> void:
+	if model.deck.cards.size() == 0:
+		model.set_practice_error("No cards to practice! Try Adding some!")
+	else:
+		model.set_practice_error("")
