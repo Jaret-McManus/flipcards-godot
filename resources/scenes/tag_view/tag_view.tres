@@ -1,0 +1,13 @@
+[gd_resource type="Theme" format=3 uid="uid://bxncwg4osbi1x"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5gljx"]
+bg_color = Color(0.28130051, 0.36275893, 0.21789852, 1)
+
+[resource]
+HBoxContainer/constants/separation = 6
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_5gljx")
+TagPadding/base_type = &"MarginContainer"
+TagPadding/constants/margin_bottom = 4
+TagPadding/constants/margin_left = 10
+TagPadding/constants/margin_right = 10
+TagPadding/constants/margin_top = 4

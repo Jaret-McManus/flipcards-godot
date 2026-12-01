@@ -17,6 +17,9 @@
 	- Set current running programs practice settings
 	- Set settings as default and save for next startup
 	- Reset settings to default
+- Add/Edit Card:
+	- add tag custom type
+	- lookup tags to put in from previous sort by count maybe?
 - Show some deck stats
 
 ### DeckPractice
@@ -25,7 +28,6 @@
 	- Change footer to have "Proceed to Home" button
 
 ## Deck/Card
-- Add created date
 - Add a form of moving average, possibly only remembering past n submissions
 - Added tags to card (Verb/Noun/.../Custom)
 
