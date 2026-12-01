@@ -12,6 +12,7 @@
 - Remove Deck
 
 ### DeckHome
+- Refactor popup
 - Sort cards by date created
 - Practice Settings:
 	- Set current running programs practice settings

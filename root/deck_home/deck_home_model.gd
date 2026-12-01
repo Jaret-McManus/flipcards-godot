@@ -3,6 +3,9 @@ class_name DeckHomeModel extends Node
 signal open_add_card_popup()
 signal open_edit_card_popup(card_view_to_edit: CardView)
 signal open_delete_card_popup(card_view_to_delete: CardView)
+signal popup_tag_error_updated(error_message: String)
+signal popup_tag_added(tag: String)
+signal popup_tag_deleted(tag: String)
 signal close_popup()
 
 signal card_added(card: Card)
@@ -18,8 +21,12 @@ enum PopupMode { CLOSED, ADD_CARD, EDIT_CARD, DELETE_CARD }
 
 var deck: Deck
 var current_card_view: CardView
+
 var popup_mode: PopupMode
+var popup_tags: Array[String] = []
+
 var _practice_error: String
+
 
 func setup(p_deck: Deck) -> void: deck = p_deck
 
@@ -33,6 +40,7 @@ func set_popup_mode(
 	popup_mode = p_popup_mode
 	
 	if popup_mode == PopupMode.CLOSED:
+		popup_tags = []
 		close_popup.emit()
 	elif popup_mode == PopupMode.ADD_CARD:
 		open_add_card_popup.emit()
@@ -66,9 +74,28 @@ func delete_card(card: Card) -> void:
 	DeckSaveLoad.save_deck(deck)
 	card_deleted.emit()
 
-
+#region Tags
 func set_practice_error(text: String) -> void:
 	_practice_error = text
 	practice_error_updated.emit(_practice_error)
 	
 	if not _practice_error: transition_to_practice.emit()
+
+
+func has_popup_tag(tag: String) -> bool: return tag in popup_tags
+
+
+func set_popup_add_tag_error(failure_message: String) -> void: 
+	popup_tag_error_updated.emit(failure_message)
+
+
+func delete_popup_tag(tag: String) -> void:
+	popup_tags.erase(tag)
+	popup_tag_deleted.emit(tag)
+
+
+func add_popup_tag(tag: String) -> void:
+	popup_tags.append(tag)
+	popup_tag_error_updated.emit("")
+	popup_tag_added.emit(tag)
+#endregion

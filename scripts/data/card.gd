@@ -9,8 +9,9 @@ enum SubmissionType { EASY, MEDIUM, HARD, DONT_KNOW }
 @export var last_modified_time: float
 @export var last_score_updated_time: float
 
-# scores
 @export var score: Score
+
+@export var tags: Array[String]
 
 
 static func new_card(p_side_a_text: String, p_side_b_text: String) -> Card:
@@ -36,6 +37,19 @@ func update(p_side_a_text: String, p_side_b_text: String) -> void:
 func update_score(type: SubmissionType) -> void:
 	score.add_submission(type)
 	last_score_updated_time = Time.get_unix_time_from_system()
+
+
+func has_tag(tag: String) -> bool: return tag in tags
+
+
+func add_tag(tag: String) -> void:
+	assert(not has_tag(tag))
+	tags.append(tag)
+
+
+func remove_tag(tag_to_remove: String) -> void:
+	assert(has_tag(tag_to_remove))
+	tags.erase(tag_to_remove)
 
 
 func _to_string() -> String:

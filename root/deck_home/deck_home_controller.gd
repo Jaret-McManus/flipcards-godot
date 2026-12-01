@@ -52,3 +52,23 @@ func on_start_practice_button_pressed() -> void:
 		model.set_practice_error("No cards to practice! Try Adding some!")
 	else:
 		model.set_practice_error("")
+
+
+#region Popup Tags
+func on_popup_delete_tag_submitted(tag: String) -> void:
+	assert(model.has_popup_tag(tag))
+	model.delete_popup_tag(tag)
+	
+
+func on_popup_add_tag_submitted(tag: String) -> void:
+	var cleant_tag: String = StringUtils.clean(tag)
+	if not cleant_tag: 
+		model.set_popup_add_tag_error("Tags cannot be empty!")
+		return
+	
+	if model.has_popup_tag(cleant_tag): 
+		model.set_popup_add_tag_error("Tag already in list!")
+		return
+	
+	model.add_popup_tag(cleant_tag)
+#endregion

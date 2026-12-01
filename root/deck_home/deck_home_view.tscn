@@ -173,7 +173,9 @@ script = ExtResource("6_pnu37")
 
 [connection signal="pressed" from="PanelContainer/ContentVBox/DeckTop/VBoxContainer/StartPracticeButton" to="DeckHomeController" method="on_start_practice_button_pressed"]
 [connection signal="pressed" from="PanelContainer/ContentVBox/DeckBottom/AddCard" to="DeckHomeController" method="on_add_card_pressed"]
+[connection signal="add_tag_submitted" from="CardPopup" to="DeckHomeController" method="on_popup_add_tag_submitted"]
 [connection signal="close_popup" from="CardPopup" to="DeckHomeController" method="_on_cancel_pressed"]
+[connection signal="remove_tag_submitted" from="CardPopup" to="DeckHomeController" method="on_popup_delete_tag_submitted"]
 [connection signal="submitted_add_card" from="CardPopup" to="DeckHomeController" method="on_add_card_submit"]
 [connection signal="submitted_delete_card" from="CardPopup" to="DeckHomeController" method="on_delete_card_submit"]
 [connection signal="submitted_edit_card" from="CardPopup" to="DeckHomeController" method="on_edit_card_submit"]
@@ -183,5 +185,8 @@ script = ExtResource("6_pnu37")
 [connection signal="open_add_card_popup" from="DeckHomeModel" to="." method="on_open_add_card_popup"]
 [connection signal="open_delete_card_popup" from="DeckHomeModel" to="." method="on_open_delete_card_popup"]
 [connection signal="open_edit_card_popup" from="DeckHomeModel" to="." method="on_open_edit_card_popup"]
+[connection signal="popup_tag_added" from="DeckHomeModel" to="." method="add_popup_tag"]
+[connection signal="popup_tag_deleted" from="DeckHomeModel" to="." method="delete_popup_tag"]
+[connection signal="popup_tag_error_updated" from="DeckHomeModel" to="." method="set_popup_tag_error"]
 [connection signal="practice_error_updated" from="DeckHomeModel" to="." method="on_change_practice_error"]
 [connection signal="transition_to_practice" from="DeckHomeModel" to="." method="transition_to_practice_deck"]

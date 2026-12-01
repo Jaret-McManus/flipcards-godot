@@ -3,13 +3,15 @@
 [ext_resource type="Theme" uid="uid://bxncwg4osbi1x" path="res://resources/scenes/tag_view/tag_view.tres" id="1_40asb"]
 [ext_resource type="Script" uid="uid://6jlokgjb6my1" path="res://resources/scenes/tag_view/tag_view.gd" id="2_40asb"]
 [ext_resource type="Texture2D" uid="uid://beo33jn5rls1g" path="res://resources/images/close.png" id="3_6k7xq"]
+[ext_resource type="Texture2D" uid="uid://cwlkw3ycxqr6g" path="res://resources/images/close_hover.png" id="4_sltvk"]
 
-[node name="TagView" type="MarginContainer" unique_id=46970886 node_paths=PackedStringArray("label")]
+[node name="TagView" type="MarginContainer" unique_id=46970886 node_paths=PackedStringArray("label", "close_button")]
 offset_right = 26.0
 offset_bottom = 22.0
 theme = ExtResource("1_40asb")
 script = ExtResource("2_40asb")
-label = NodePath("PanelContainer/Padding/HBoxContainer/Label")
+label = NodePath("PanelContainer/Padding/HBoxContainer/TagLabel")
+close_button = NodePath("PanelContainer/Padding/HBoxContainer/CloseButton")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1181192657]
 layout_mode = 2
@@ -21,13 +23,14 @@ theme_type_variation = &"TagPadding"
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/Padding" unique_id=1906900985]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PanelContainer/Padding/HBoxContainer" unique_id=1372761202]
+[node name="TagLabel" type="Label" parent="PanelContainer/Padding/HBoxContainer" unique_id=1372761202]
 layout_mode = 2
 text = "Tag text"
 
-[node name="TextureButton" type="TextureButton" parent="PanelContainer/Padding/HBoxContainer" unique_id=1005002078]
+[node name="CloseButton" type="TextureButton" parent="PanelContainer/Padding/HBoxContainer" unique_id=1005002078]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 offset_transform_enabled = true
 texture_normal = ExtResource("3_6k7xq")
+texture_hover = ExtResource("4_sltvk")

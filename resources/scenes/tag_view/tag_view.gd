@@ -5,7 +5,7 @@ const TAG_VIEW_SCENE = preload("uid://bto1w8xng0xjr")
 var tag: String: set = _set_tag
 
 @export var label: Label
-@export var close_button: Button
+@export var close_button: TextureButton
 
 
 static func create(p_tag: String) -> TagView:

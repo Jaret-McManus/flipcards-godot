@@ -3,6 +3,8 @@ class_name CardPopup extends PanelContainer
 signal submitted_add_card(side_a: String, side_b: String)
 signal submitted_edit_card(card_view: CardView, side_a: String, side_b: String)
 signal submitted_delete_card(card_view: CardView)
+signal add_tag_submitted(tag: String)
+signal remove_tag_submitted(tag: String)
 signal close_popup()
 
 const StringResult = Result.StringResult
@@ -12,6 +14,7 @@ const PopupMode = DeckHomeModel.PopupMode
 @export_group("Internal Nodes")
 @export var popup_title: Label
 
+@export_group("Card Modfiying Section")
 @export var card_modify_section: Control
 @export var a_input: LineEdit
 @export var a_error: Label
@@ -19,10 +22,16 @@ const PopupMode = DeckHomeModel.PopupMode
 @export var b_input: LineEdit
 @export var b_error: Label
 
+@export var tag_input: LineEdit
+@export var tag_error: Label
+@export var tag_container: HFlowContainer
+
+@export_group("Deleting Card Section")
 @export var delete_display_section: Control
 @export var delete_a_label: Label
 @export var delete_b_label: Label
 
+@export_group("Buttons")
 @export var cancel_button: PaddedButton
 @export var submit_button: PaddedButton
 @export var delete_button: PaddedButton
@@ -78,6 +87,25 @@ func setup_delete_card_popup(card_view: CardView) -> void:
 	cancel_button.inner_button.grab_focus()
 
 
+func add_tag(tag: String) -> void:
+	var tag_view: TagView = TagView.create(tag)
+	tag_view.close_button.pressed.connect(
+		remove_tag_submitted.emit.bind(tag)
+	)
+	tag_input.clear()
+	tag_container.add_child(tag_view)
+
+
+func remove_tag(tag: String) -> void:
+	for tag_view: TagView in tag_container.get_children():
+		if tag_view.tag == tag:
+			tag_container.remove_child(tag_view)
+			return
+
+
+func _on_add_tag_submitted() -> void: add_tag_submitted.emit(tag_input.text)
+
+
 func _on_submit() -> void:
 	_g_any_error = false
 	
@@ -122,12 +150,8 @@ func _switch_to_modify_ui() -> void:
 
 
 func _clean_and_validate_input(string: String, side: String) -> StringResult:
-	string = string.strip_edges()
-	if not string: return StringResult.err("Side %s cannot be empty!" % side)
-	
-	var regex: RegEx = RegEx.new()
-	regex.compile("\\s{1,}")
-	regex.sub(string, " ", true)
+	var cleant_string: String = StringUtils.clean(string)
+	if not cleant_string: return StringResult.err("Side %s cannot be empty!" % side)
 	
 	return StringResult.ok(string)
 

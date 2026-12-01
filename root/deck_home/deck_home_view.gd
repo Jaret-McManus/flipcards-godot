@@ -75,6 +75,7 @@ func on_open_delete_card_popup(card_view: CardView) -> void:
 
 func on_close_popup() -> void:
 	_toggle_nonpopup_buttons(true)
+	NodeUtils.remove_children_free(_card_popup.tag_container)
 	_card_popup.visible = false
 
 
@@ -89,6 +90,18 @@ func on_change_practice_error(msg: String) -> void:
 func transition_to_practice_deck() -> void:
 	var deck_practice_view: DeckPractiveView = DeckPractiveView.create(_model.deck)
 	_root_model.set_subview(deck_practice_view)
+
+
+func add_popup_tag(new_tag: String) -> void:
+	_card_popup.add_tag(new_tag)
+
+
+func delete_popup_tag(tag_to_delete: String) -> void:
+	_card_popup.remove_tag(tag_to_delete)
+
+
+func set_popup_tag_error(error_message: String) -> void:
+	_card_popup.tag_error.text = error_message
 #endregion
 
 

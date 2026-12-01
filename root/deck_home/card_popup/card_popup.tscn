@@ -14,7 +14,7 @@ keycode = 4194310
 [sub_resource type="Shortcut" id="Shortcut_fywr5"]
 events = [SubResource("InputEventKey_absbi"), SubResource("InputEventKey_rwnfw")]
 
-[node name="CardPopup" type="PanelContainer" unique_id=1302212048 node_paths=PackedStringArray("popup_title", "card_modify_section", "a_input", "a_error", "b_input", "b_error", "delete_display_section", "delete_a_label", "delete_b_label", "cancel_button", "submit_button", "delete_button")]
+[node name="CardPopup" type="PanelContainer" unique_id=1302212048 node_paths=PackedStringArray("popup_title", "card_modify_section", "a_input", "a_error", "b_input", "b_error", "tag_input", "tag_error", "tag_container", "delete_display_section", "delete_a_label", "delete_b_label", "cancel_button", "submit_button", "delete_button")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -30,6 +30,9 @@ a_input = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer
 a_error = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CardModifyInput/SideAError")
 b_input = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CardModifyInput/SideBInput")
 b_error = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CardModifyInput/SideBError")
+tag_input = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CardModifyInput/HBoxContainer/TagInput")
+tag_error = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CardModifyInput/TagError")
+tag_container = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CardModifyInput/TagContainer")
 delete_display_section = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/DeleteDisplayMargin")
 delete_a_label = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/DeleteDisplayMargin/VBoxContainer2/DeleteSideA")
 delete_b_label = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/DeleteDisplayMargin/VBoxContainer2/DeleteSideB")
@@ -90,6 +93,35 @@ keep_editing_on_text_submit = true
 layout_mode = 2
 theme_type_variation = &"ErrorLabel"
 
+[node name="TagsLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CardModifyInput" unique_id=1263127014]
+layout_mode = 2
+text = "Tags"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CardModifyInput" unique_id=1232470102]
+layout_mode = 2
+
+[node name="TagInput" type="LineEdit" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CardModifyInput/HBoxContainer" unique_id=1725268214]
+layout_mode = 2
+size_flags_horizontal = 3
+keep_editing_on_text_submit = true
+
+[node name="AddTagButton" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CardModifyInput/HBoxContainer" unique_id=1816726834 instance=ExtResource("2_xnd66")]
+layout_mode = 2
+text = "Add Tag"
+shortcut_in_tooltip = false
+alignment = 1
+top_padding = 3
+right_padding = 5
+left_padding = 5
+theme_variation = &""
+
+[node name="TagError" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CardModifyInput" unique_id=1957221470]
+layout_mode = 2
+theme_type_variation = &"ErrorLabel"
+
+[node name="TagContainer" type="HFlowContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CardModifyInput" unique_id=856563163]
+layout_mode = 2
+
 [node name="DeleteDisplayMargin" type="MarginContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1680748800]
 visible = false
 layout_mode = 2
@@ -116,7 +148,7 @@ text = "Side B"
 horizontal_alignment = 1
 autowrap_mode = 1
 
-[node name="SubmitButton" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1816726834 instance=ExtResource("2_xnd66")]
+[node name="SubmitButton" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1273439943 instance=ExtResource("2_xnd66")]
 layout_mode = 2
 text = "Add Card"
 shortcut = SubResource("Shortcut_fywr5")
@@ -156,6 +188,8 @@ theme_variation = &"NegativeButton"
 
 [connection signal="text_submitted" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CardModifyInput/SideAInput" to="." method="_on_submit" unbinds=1]
 [connection signal="text_submitted" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CardModifyInput/SideBInput" to="." method="_on_submit" unbinds=1]
+[connection signal="text_submitted" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CardModifyInput/HBoxContainer/TagInput" to="." method="_on_add_tag_submitted" unbinds=1]
+[connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CardModifyInput/HBoxContainer/AddTagButton" to="." method="_on_add_tag_submitted"]
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/SubmitButton" to="." method="_on_submit"]
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CancelButton" to="." method="_on_cancel"]
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/DeleteButton" to="." method="_on_delete"]
