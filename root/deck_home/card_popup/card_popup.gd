@@ -49,9 +49,11 @@ func setup_edit_card_popup(card_view: CardView) -> void:
 	_switch_to_modify_ui()
 	
 	a_input.text = card_view.card.side_a_text
-	a_error.text = ""
 	b_input.text = card_view.card.side_b_text
-	b_error.text = ""
+	tag_input.text = ""
+	
+	_populate_card_tags(card_view.card)
+	_clear_all_error_labels()
 	
 	submit_button.text = "Edit Card"
 	
@@ -65,9 +67,10 @@ func setup_add_card_popup() -> void:
 	_switch_to_modify_ui()
 	
 	a_input.text = ""
-	a_error.text = ""
 	b_input.text = ""
-	b_error.text = ""
+	tag_input.text = ""
+	
+	_clear_all_error_labels()
 	
 	submit_button.text = "Add Card"
 	
@@ -135,6 +138,12 @@ func _on_delete() -> void:
 	submitted_delete_card.emit(card_view_to_delete)
 
 
+func _clear_all_error_labels() -> void:
+	a_error.text = ""
+	b_error.text = ""
+	tag_error.text = ""
+
+
 func _switch_to_delete_ui() -> void:
 	card_modify_section.visible = false
 	delete_display_section.visible = true
@@ -147,6 +156,15 @@ func _switch_to_modify_ui() -> void:
 	delete_display_section.visible = false
 	submit_button.visible = true
 	delete_button.visible = false
+
+
+func _populate_card_tags(card: Card) -> void:
+	for tag: String in card.tags:
+		var tag_view: TagView = TagView.create(tag)
+		tag_view.close_button.pressed.connect(
+			remove_tag_submitted.emit.bind(tag)
+		)
+		tag_container.add_child(tag_view)
 
 
 func _clean_and_validate_input(string: String, side: String) -> StringResult:

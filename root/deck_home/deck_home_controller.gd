@@ -32,13 +32,19 @@ func on_delete_card_pressed(card_view: CardView) -> void:
 func on_add_card_submit(a_text: String, b_text: String) -> void:
 	model.set_popup_mode(PopupMode.CLOSED)
 	
-	var new_card: Card = Card.new_card(a_text, b_text)
+	var tags: Array[String] = model.popup_tags
+	var new_card: Card = Card.new_card(a_text, b_text, tags)
+	
+	model.popup_tags = []
 	model.add_card(new_card)
 
 
-func on_edit_card_submit(card_view: CardView, side_a: String, side_b: String) -> void:
+func on_edit_card_submit(
+	card_view: CardView, side_a: String, side_b: String
+) -> void:
+	var tags: Array[String] = model.popup_tags
 	model.set_popup_mode(PopupMode.CLOSED)
-	model.update_card(card_view.card, side_a, side_b)
+	model.update_card(card_view.card, side_a, side_b, tags)
 	card_view.update_from_card()
 
 

@@ -5,6 +5,7 @@ const DECK_HOME_SCENE = preload("uid://c82giurngorkg")
 var _empty_section: EmptySection
 var _root_model: RootModel
 
+#region Internal Nodes
 @export_group("Internal Nodes")
 @export_subgroup("MVC")
 @export var _controller: DeckHomeController
@@ -25,7 +26,7 @@ var _root_model: RootModel
 @export_subgroup("Footer")
 @export var _add_card_btn: PaddedButton
 @export var _back_deck_btn: PaddedButton
-
+#endregion
 
 static func create(deck: Deck) -> DeckHomeView:
 	var instance: DeckHomeView = DECK_HOME_SCENE.instantiate()

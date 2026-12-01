@@ -40,7 +40,6 @@ func set_popup_mode(
 	popup_mode = p_popup_mode
 	
 	if popup_mode == PopupMode.CLOSED:
-		popup_tags = []
 		close_popup.emit()
 	elif popup_mode == PopupMode.ADD_CARD:
 		open_add_card_popup.emit()
@@ -48,6 +47,7 @@ func set_popup_mode(
 		assert(card_view_option.is_some())
 		var card_view: CardView = card_view_option.value as CardView
 		current_card_view = card_view
+		popup_tags = card_view.card.tags
 		open_edit_card_popup.emit(card_view)
 	elif popup_mode == PopupMode.DELETE_CARD:
 		assert(card_view_option.is_some())
@@ -64,8 +64,11 @@ func add_card(card: Card) -> void:
 	card_added.emit(card)
 
 
-func update_card(card: Card, side_a: String, side_b: String) -> void:
-	card.update(side_a, side_b)
+func update_card(
+	card: Card, side_a: String, side_b: String, tags: Array[String]
+) -> void:
+	card.update_text(side_a, side_b)
+	card.update_tags(tags)
 	DeckSaveLoad.save_deck(deck)
 
 

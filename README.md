@@ -19,20 +19,21 @@
 	- Set settings as default and save for next startup
 	- Reset settings to default
 - Add/Edit Card:
-	- add tag custom type
-	- lookup tags to put in from previous sort by count maybe?
+	- Dropdown of popular tags
 - Show some deck stats
 
 ### DeckPractice
-- Implement End Practice
+- End Practice
 	- Show More Practice stats
 	- Change footer to have "Proceed to Home" button
 
-## Deck/Card
-- Add a form of moving average, possibly only remembering past n submissions
-- Added tags to card (Verb/Noun/.../Custom)
+### Deck
+- Record all card tags used in hash map with count
 
-### Other
+### Card
+- Add a form of moving average, possibly only remembering past n submissions
+
+### Further out goals
 - some sort of app section for making connections such as:
 	- plural/singular
 	- verb conjugations
