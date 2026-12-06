@@ -2,6 +2,8 @@ class_name Card extends Resource
 
 enum SubmissionType { EASY, MEDIUM, HARD, DONT_KNOW }
 
+@export var id: int
+
 @export var side_a_text: String
 @export var side_b_text: String
 

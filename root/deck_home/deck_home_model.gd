@@ -59,7 +59,7 @@ func set_popup_mode(
 
 
 func add_card(card: Card) -> void:
-	deck.cards.append(card)
+	deck.add_card(card)
 	DeckSaveLoad.save_deck(deck)
 	card_added.emit(card)
 
