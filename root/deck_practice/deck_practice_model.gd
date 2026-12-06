@@ -34,7 +34,7 @@ func _process(delta: float) -> void:
 
 func setup(p_deck: Deck) -> void: 
 	deck = p_deck
-	_cards = _collect_cards(deck.card_map.values(), _num_cards_to_practice)
+	_cards = _collect_cards(deck.cards.to_array(), _num_cards_to_practice)
 	init_card()
 
 

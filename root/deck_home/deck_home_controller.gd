@@ -54,7 +54,7 @@ func on_delete_card_submit(card_view: CardView) -> void:
 
 
 func on_start_practice_button_pressed() -> void:
-	if model.deck.card_map.size() == 0:
+	if model.deck.cards.size() == 0:
 		model.set_practice_error("No cards to practice! Try Adding some!")
 	else:
 		model.set_practice_error("")

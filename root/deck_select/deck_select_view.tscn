@@ -95,6 +95,7 @@ right_padding = 20
 bottom_padding = 4
 left_padding = 20
 all_padding = 4
+theme_variation = &""
 
 [node name="AddDeckPopup" parent="." unique_id=1087668677 instance=ExtResource("7_mr0i5")]
 visible = false
