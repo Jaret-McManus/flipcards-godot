@@ -29,6 +29,7 @@
 
 ### Deck
 - Record all card tags used in hash map with count
+- Load cards separately
 
 ### Card
 - Add a form of moving average, possibly only remembering past n submissions

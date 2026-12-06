@@ -41,7 +41,7 @@ func _add_deck(deck: Deck) -> void:
 	# remove no decks section
 	if _empty_section: main_section.remove_child(_empty_section)
 		
-	var deck_view: DeckView = DeckView.create(deck.name, deck.cards.size())
+	var deck_view: DeckView = DeckView.create(deck.name, deck.card_map.size())
 	grid.add_node(deck_view)
 	
 	deck_view.button.pressed.connect(

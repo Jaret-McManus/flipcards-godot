@@ -73,7 +73,7 @@ func update_card(
 
 
 func delete_card(card: Card) -> void:
-	deck.cards.erase(card)
+	deck.card_map.erase(card.id)
 	DeckSaveLoad.save_deck(deck)
 	card_deleted.emit()
 

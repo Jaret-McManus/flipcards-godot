@@ -121,10 +121,10 @@ func _add_card_view(card: Card) -> void:
 func _fetch_cards(model: DeckHomeModel, grid: CenteredGridContainer) -> void:
 	grid.clear()
 	
-	if model.deck.cards.size() == 0:
+	if model.deck.card_map.size() == 0:
 		_empty_section = EmptySection.create_populate(_main_section, "cards")
 	
-	for card: Card in model.deck.cards:
+	for card: Card in model.deck.card_map.values():
 		_add_card_view(card)
 
 
